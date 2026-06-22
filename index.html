@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Longevity Checklist ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --lime: #C8F135;
+  --lime-dark: #A8D010;
+  --sky: #38BDF8;
+  --coral: #FF6B6B;
+  --purple: #A78BFA;
+  --amber: #FBBF24;
+  --mint: #34D399;
+  --navy: #0F172A;
+  --ink: #1E293B;
+  --muted: #64748B;
+  --card-bg: #FFFFFF;
+  --bg: #F0FDF4;
+}
+
+body {
+  font-family: 'Sarabun', sans-serif;
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(200,241,53,0.25) 0%, transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(167,139,250,0.2) 0%, transparent 40%),
+    radial-gradient(circle at 60% 40%, rgba(56,189,248,0.15) 0%, transparent 35%);
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+  display: flex; align-items: flex-start; justify-content: center;
+}
+
+.app { width: 100%; max-width: 520px; }
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ─── PILL BADGE ─── */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--navy); color: var(--lime);
+  border-radius: 99px; padding: 5px 14px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+  margin-bottom: 1.5rem;
+  font-family: 'Mitr', sans-serif;
+}
+
+/* ─── START SCREEN ─── */
+.start-hero {
+  text-align: center;
+  padding: 2.5rem 2rem 2rem;
+  background: var(--navy);
+  border-radius: 28px;
+  position: relative; overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+.start-hero::before {
+  content: '';
+  position: absolute; top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  background: var(--lime);
+  border-radius: 50%; opacity: 0.12;
+}
+.start-hero::after {
+  content: '';
+  position: absolute; bottom: -60px; left: -30px;
+  width: 200px; height: 200px;
+  background: var(--purple);
+  border-radius: 50%; opacity: 0.12;
+}
+.big-emoji {
+  font-size: 72px; line-height: 1;
+  margin-bottom: 1rem;
+  display: block;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.start-hero h1 {
+  font-family: 'Mitr', sans-serif;
+  font-size: 24px; font-weight: 600;
+  color: #fff; line-height: 1.35;
+  margin-bottom: 0.75rem; position: relative; z-index: 1;
+}
+.start-hero p {
+  font-size: 14px; color: rgba(255,255,255,0.65);
+  line-height: 1.65; position: relative; z-index: 1;
+}
+.lime-accent { color: var(--lime); }
+
+.name-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  margin-bottom: 1rem;
+}
+.name-card label {
+  display: block;
+  font-size: 13px; font-weight: 600; color: var(--navy);
+  margin-bottom: 8px; letter-spacing: 0.02em;
+  font-family: 'Mitr', sans-serif;
+}
+.name-card input {
+  width: 100%; height: 50px;
+  font-size: 16px; font-family: 'Sarabun', sans-serif;
+  padding: 0 16px;
+  border: 2px solid #E2E8F0; border-radius: 12px;
+  background: #F8FAFC; color: var(--navy);
+  outline: none; transition: all 0.2s;
+}
+.name-card input:focus {
+  border-color: var(--lime-dark);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(168,208,16,0.15);
+}
+
+.btn-start {
+  width: 100%; padding: 16px;
+  background: var(--lime); color: var(--navy);
+  border: none; border-radius: 16px;
+  font-size: 16px; font-weight: 700;
+  font-family: 'Mitr', sans-serif;
+  cursor: pointer; letter-spacing: 0.02em;
+  transition: all 0.2s; display: flex;
+  align-items: center; justify-content: center; gap: 10px;
+}
+.btn-start:hover { background: var(--lime-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(168,208,16,0.35); }
+.btn-start:active { transform: translateY(0); }
+.btn-start:disabled { background: #E2E8F0; color: #94A3B8; cursor: not-allowed; transform: none; box-shadow: none; }
+.arrow { font-size: 20px; }
+
+/* ─── QUESTION SCREEN ─── */
+.q-top {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1rem;
+}
+.q-brand { font-family: 'Mitr', sans-serif; font-size: 14px; font-weight: 600; color: var(--navy); }
+.score-pill {
+  background: var(--navy); color: var(--lime);
+  border-radius: 99px; padding: 4px 14px;
+  font-size: 13px; font-weight: 700;
+  font-family: 'Mitr', sans-serif; letter-spacing: 0.02em;
+}
+
+.prog-track {
+  height: 6px; background: #E2E8F0;
+  border-radius: 3px; overflow: hidden; margin-bottom: 1.5rem;
+}
+.prog-fill {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--lime) 0%, var(--mint) 100%);
+  transition: width 0.4s cubic-bezier(.34,1.56,.64,1);
+}
+
+.checklist { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; }
+
+.q-colors {
+  --qc: #F0FDF4;
+  --qb: #BBF7D0;
+  --qt: #14532D;
+}
+.check-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 15px 16px;
+  background: var(--card-bg);
+  border: 2px solid #E2E8F0;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(.34,1.56,.64,1);
+  user-select: none;
+  position: relative;
+}
+.check-item:hover {
+  border-color: var(--lime-dark);
+  transform: translateX(4px);
+  background: #FAFFF0;
+}
+.check-item.checked {
+  border-color: var(--lime-dark);
+  background: linear-gradient(135deg, #F0FFF0 0%, #ECFDF5 100%);
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(52,211,153,0.15);
+}
+
+.check-box {
+  width: 28px; height: 28px; min-width: 28px;
+  border-radius: 8px; border: 2px solid #CBD5E1;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s cubic-bezier(.34,1.56,.64,1);
+  background: #fff; font-size: 15px;
+}
+.check-item.checked .check-box {
+  background: var(--lime); border-color: var(--lime-dark);
+  transform: scale(1.15) rotate(-5deg);
+}
+.checkmark { opacity: 0; transition: opacity 0.15s; font-size: 14px; }
+.check-item.checked .checkmark { opacity: 1; }
+
+.q-icon {
+  font-size: 22px; min-width: 28px; text-align: center;
+}
+.check-text {
+  font-size: 14px; color: var(--ink); line-height: 1.5; flex: 1;
+}
+.check-item.checked .check-text { color: #15803D; font-weight: 500; }
+
+.btn-see-result {
+  width: 100%; padding: 16px;
+  background: var(--navy); color: #fff;
+  border: none; border-radius: 16px;
+  font-size: 16px; font-weight: 700;
+  font-family: 'Mitr', sans-serif;
+  cursor: pointer; letter-spacing: 0.02em;
+  transition: all 0.2s; display: flex;
+  align-items: center; justify-content: center; gap: 10px;
+}
+.btn-see-result:hover { background: #1E293B; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,0.25); }
+.btn-see-result:active { transform: translateY(0); }
+
+/* ─── RESULT SCREEN ─── */
+#result-card {
+  border-radius: 24px; overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+  background: #fff;
+}
+
+.result-header {
+  padding: 2rem 1.75rem 1.5rem;
+  text-align: center; position: relative; overflow: hidden;
+}
+.result-header.champion { background: linear-gradient(135deg, #0F172A 0%, #1E3A2F 100%); }
+.result-header.track    { background: linear-gradient(135deg, #1A2E05 0%, #14532D 100%); }
+.result-header.recharge { background: linear-gradient(135deg, #0C1445 0%, #1E1B4B 100%); }
+
+.result-header::before {
+  content: ''; position: absolute;
+  top: -60px; right: -60px;
+  width: 220px; height: 220px; border-radius: 50%;
+  opacity: 0.18;
+}
+.champion .result-header::before { background: var(--lime); }
+.track .result-header::before    { background: var(--mint); }
+.recharge .result-header::before { background: var(--purple); }
+
+.result-header::after {
+  content: ''; position: absolute;
+  bottom: -80px; left: -40px;
+  width: 200px; height: 200px; border-radius: 50%;
+  opacity: 0.12;
+}
+.champion .result-header::after { background: var(--sky); }
+.track .result-header::after    { background: var(--amber); }
+.recharge .result-header::after { background: var(--coral); }
+
+.res-greeting {
+  font-size: 13px; color: rgba(255,255,255,0.6);
+  margin-bottom: 0.35rem; position: relative; z-index: 1;
+  font-family: 'Sarabun', sans-serif;
+}
+.res-name {
+  font-family: 'Mitr', sans-serif;
+  font-size: 18px; font-weight: 600; color: #fff;
+  margin-bottom: 1.5rem; position: relative; z-index: 1;
+}
+.big-result-emoji {
+  font-size: 64px; display: block; margin-bottom: 0.75rem;
+  position: relative; z-index: 1;
+  animation: popIn 0.5s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.result-level {
+  font-family: 'Mitr', sans-serif;
+  font-size: 22px; font-weight: 600;
+  position: relative; z-index: 1; margin-bottom: 0.35rem;
+}
+.champion .result-level { color: var(--lime); }
+.track .result-level    { color: #86EFAC; }
+.recharge .result-level { color: var(--purple); }
+
+.result-score-txt {
+  font-size: 13px; color: rgba(255,255,255,0.55);
+  position: relative; z-index: 1; margin-bottom: 1.25rem;
+}
+
+.score-bar-wrap { max-width: 240px; margin: 0 auto; position: relative; z-index: 1; }
+.score-bar-track {
+  height: 10px; background: rgba(255,255,255,0.15);
+  border-radius: 5px; overflow: hidden;
+}
+.score-bar-fill {
+  height: 100%; border-radius: 5px;
+  transition: width 1s cubic-bezier(.34,1.56,.64,1);
+}
+.champion .score-bar-fill { background: linear-gradient(90deg, var(--lime), var(--mint)); }
+.track .score-bar-fill    { background: linear-gradient(90deg, #86EFAC, #34D399); }
+.recharge .score-bar-fill { background: linear-gradient(90deg, var(--purple), var(--sky)); }
+
+.result-body { padding: 1.5rem 1.75rem; }
+.result-msg {
+  font-size: 14px; color: var(--ink); line-height: 1.7;
+  background: #F8FAFC; border-radius: 14px; padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem; border-left: 4px solid var(--lime-dark);
+}
+
+.beh-section { margin-bottom: 1.25rem; }
+.beh-section h3 {
+  font-family: 'Mitr', sans-serif;
+  font-size: 12px; font-weight: 600; color: var(--muted);
+  letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.75rem;
+}
+.tag-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+.tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 13px; border-radius: 99px; font-size: 13px;
+  border: 1.5px solid transparent;
+}
+.tag.have {
+  background: #ECFDF5; color: #065F46;
+  border-color: #6EE7B7;
+  font-weight: 500;
+}
+.tag.miss {
+  background: #F8FAFC; color: #94A3B8;
+  border-color: #E2E8F0;
+}
+
+.result-actions { padding: 0 1.75rem 1.75rem; display: flex; flex-direction: column; gap: 10px; }
+.btn-download {
+  width: 100%; padding: 15px;
+  background: var(--lime); color: var(--navy);
+  border: none; border-radius: 14px;
+  font-size: 15px; font-weight: 700;
+  font-family: 'Mitr', sans-serif;
+  cursor: pointer; letter-spacing: 0.02em;
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  transition: all 0.2s;
+}
+.btn-download:hover { background: var(--lime-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(168,208,16,0.35); }
+.btn-restart {
+  width: 100%; padding: 14px;
+  background: transparent; color: var(--muted);
+  border: 1.5px solid #E2E8F0; border-radius: 14px;
+  font-size: 14px; font-weight: 500;
+  font-family: 'Sarabun', sans-serif;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: all 0.15s;
+}
+.btn-restart:hover { background: #F8FAFC; color: var(--navy); border-color: #CBD5E1; }
+
+/* confetti burst */
+.confetti-wrap {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 9999; overflow: hidden;
+}
+.conf {
+  position: absolute; width: 10px; height: 10px; border-radius: 2px;
+  animation: confFall linear forwards;
+}
+@keyframes confFall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ══════════ START ══════════ -->
+<div id="screen-start" class="screen active">
+  <div class="start-hero">
+    <span class="big-emoji">🌱</span>
+    <h1>คุณกำลังใช้ชีวิต<br><span class="lime-accent">แบบ Longevity</span> อยู่ไหม?</h1>
+    <p>ตอบ 8 คำถามนี้ แล้วดูว่าพฤติกรรมปัจจุบัน<br>กำลังพาคุณไปสู่ความยั่งยืนระยะยาวแค่ไหน ✨</p>
+  </div>
+  <div class="name-card">
+    <label for="name-input">ชื่อของคุณ</label>
+    <input type="text" id="name-input" placeholder="เช่น สมชาย, Aom, Tom..." autocomplete="off" />
+  </div>
+  <button class="btn-start" id="btn-start" disabled>
+    เริ่มทำแบบประเมิน <span class="arrow">→</span>
+  </button>
+</div>
+
+<!-- ══════════ QUESTIONS ══════════ -->
+<div id="screen-questions" class="screen">
+  <div class="q-top">
+    <span class="q-brand">🌿 Longevity Check</span>
+    <span class="score-pill" id="q-counter">0 / 8</span>
+  </div>
+  <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+
+  <div class="checklist" id="checklist">
+    <div class="check-item" data-idx="0">
+      <div class="q-icon">😴</div>
+      <div class="check-text">นอนหลับและพักผ่อนเพียงพอเป็นส่วนใหญ่</div>
+      <div class="check-box"><span class="checkmark">✓</span></div>
+    </div>
+    <div class="check-item" data-idx="1">
+      <div class="q-icon">⚡</div>
+      <div class="check-text">มีเวลาเติมพลังให้ตัวเองในแต่ละสัปดาห์</div>
+      <div class="check-box"><span class="checkmark">✓</span></div>
+    </div>
+    <div class="check-item" data-idx="2">
+      <div class="q-icon">📚</div>
+      <div class="check-text">เรียนรู้หรือพัฒนาทักษะใหม่อย่างต่อเนื่อง</div>
+      <div class="check-box"><span class="checkmark">✓</span></div>
+    </div>
+    <div class="check-item" data-idx="3">
+      <div class="q-icon">🔍</div>
+      <div class="check-text">แก้ปัญหาที่ต้นเหตุ มากกว่าแก้เฉพาะหน้า</div>
+      <div class="check-box"><span class="checkmark">✓</span></div>
+    </div>
+    <div class="check-item" data-idx="4">
+      <div class="q-icon">🙋</div>
+      <div class="check-text">กล้าขอความช่วยเหลือเมื่อจำเป็น</div>
+      <div class="check-box"><span class="checkmark">✓</span></div>
+    </div>
+    <div class="check-item" data-idx="5">
+      <div class="q-icon">🎯</div>
+      <div class="check-text">จัดลำดับความสำคัญของงาน แทนการทำทุกอย่างพร้อมกัน</div>
+      <div class="check-box"><span class="checkmark">✓</span></div>
+    </div>
+    <div class="check-item" data-idx="6">
+      <div class="q-icon">💛</div>
+      <div class="check-text">มีเวลาสำหรับคนสำคัญและความสัมพันธ์ที่ดี</div>
+      <div class="check-box"><span class="checkmark">✓</span></div>
+    </div>
+    <div class="check-item" data-idx="7">
+      <div class="q-icon">🔭</div>
+      <div class="check-text">ตัดสินใจโดยคำนึงถึงผลระยะยาว ไม่ใช่แค่ความสะดวกในวันนี้</div>
+      <div class="check-box"><span class="checkmark">✓</span></div>
+    </div>
+  </div>
+
+  <button class="btn-see-result" id="btn-result">
+    ✨ ดูผลลัพธ์ของฉัน
+  </button>
+</div>
+
+<!-- ══════════ RESULT ══════════ -->
+<div id="screen-result" class="screen">
+  <div id="result-card">
+    <div class="result-header" id="result-header">
+      <div class="res-greeting">สวัสดี 👋</div>
+      <div class="res-name" id="res-name"></div>
+      <span class="big-result-emoji" id="res-emoji"></span>
+      <div class="result-level" id="res-level"></div>
+      <div class="result-score-txt" id="res-score-txt"></div>
+      <div class="score-bar-wrap">
+        <div class="score-bar-track">
+          <div class="score-bar-fill" id="res-bar" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="result-body">
+      <div class="result-msg" id="res-msg"></div>
+      <div class="beh-section" id="have-section">
+        <h3>✅ พฤติกรรมที่คุณมีแล้ว</h3>
+        <div class="tag-wrap" id="have-tags"></div>
+      </div>
+      <div class="beh-section" id="miss-section">
+        <h3>🌱 พัฒนาเพิ่มได้</h3>
+        <div class="tag-wrap" id="miss-tags"></div>
+      </div>
+    </div>
+    <div class="result-actions">
+      <button class="btn-download" id="btn-download">📸 Download ผลลัพธ์ (PNG)</button>
+      <button class="btn-restart" id="btn-restart">↩ ทำแบบประเมินใหม่</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- .app -->
+
+<div class="confetti-wrap" id="confetti-wrap"></div>
+
+<script>
+const questions = [
+  "นอนหลับและพักผ่อนเพียงพอ",
+  "เติมพลังให้ตัวเองทุกสัปดาห์",
+  "เรียนรู้ทักษะใหม่ต่อเนื่อง",
+  "แก้ปัญหาที่ต้นเหตุ",
+  "กล้าขอความช่วยเหลือ",
+  "จัดลำดับความสำคัญของงาน",
+  "ดูแลความสัมพันธ์ที่ดี",
+  "ตัดสินใจระยะยาว"
+];
+
+let checked = new Set();
+let userName = "";
+
+const nameInput = document.getElementById('name-input');
+const btnStart  = document.getElementById('btn-start');
+
+nameInput.addEventListener('input', () => {
+  btnStart.disabled = nameInput.value.trim().length === 0;
+});
+nameInput.addEventListener('keydown', e => { if (e.key === 'Enter' && !btnStart.disabled) btnStart.click(); });
+
+btnStart.addEventListener('click', () => {
+  userName = nameInput.value.trim();
+  show('screen-questions');
+});
+
+document.querySelectorAll('.check-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const idx = parseInt(item.dataset.idx);
+    if (checked.has(idx)) { checked.delete(idx); item.classList.remove('checked'); }
+    else { checked.add(idx); item.classList.add('checked'); }
+    const cnt = checked.size;
+    document.getElementById('q-counter').textContent = cnt + ' / 8';
+    document.getElementById('prog-fill').style.width = (cnt / 8 * 100) + '%';
+  });
+});
+
+document.getElementById('btn-result').addEventListener('click', showResult);
+document.getElementById('btn-restart').addEventListener('click', restart);
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showResult() {
+  const score = checked.size;
+  let emoji, level, msg, tier, barColor;
+
+  if (score >= 7) {
+    emoji = '🏆'; level = 'Longevity Champion'; tier = 'champion';
+    msg = 'คุณกำลังสร้างพฤติกรรมที่ช่วยให้เติบโตได้อย่างยั่งยืน ทั้งด้านงาน สุขภาพ และความสัมพันธ์ 🌿\n\nKeep Going! การดูแลตัวเองอย่างสม่ำเสมอคือการลงทุนระยะยาวที่ดีที่สุด';
+  } else if (score >= 4) {
+    emoji = '🌿'; level = 'On The Right Track'; tier = 'track';
+    msg = 'คุณมีหลายพฤติกรรมที่สนับสนุน Longevity Mindset อยู่แล้ว 💪\n\nลองเลือกพัฒนาอีก 1–2 เรื่องในเดือนนี้ เพื่อเพิ่มพลังให้ตัวเองในระยะยาว';
+  } else {
+    emoji = '🌤'; level = 'Time To Recharge'; tier = 'recharge';
+    msg = 'บางทีชีวิตที่เร่งรีบอาจกำลังดึงพลังงานของคุณไปมากกว่าที่คิด ✨\n\nลองเริ่มจากการดูแลตัวเองทีละเรื่องเล็ก ๆ แล้วค่อยสร้างพฤติกรรมใหม่อย่างต่อเนื่อง';
+  }
+
+  document.getElementById('result-card').className = tier;
+  const hdr = document.getElementById('result-header');
+  hdr.className = 'result-header ' + tier;
+
+  document.getElementById('res-name').textContent = userName + ' ✨';
+  document.getElementById('res-emoji').textContent = emoji;
+  document.getElementById('res-level').textContent = level;
+  document.getElementById('res-score-txt').textContent = score + ' / 8 ข้อ';
+  document.getElementById('res-msg').innerHTML = msg.replace('\n\n', '<br><br>');
+
+  const haveTags = document.getElementById('have-tags');
+  const missTags = document.getElementById('miss-tags');
+  haveTags.innerHTML = ''; missTags.innerHTML = '';
+
+  questions.forEach((q, i) => {
+    const t = document.createElement('span');
+    if (checked.has(i)) {
+      t.className = 'tag have'; t.textContent = '✓ ' + q;
+      haveTags.appendChild(t);
+    } else {
+      t.className = 'tag miss'; t.textContent = '+ ' + q;
+      missTags.appendChild(t);
+    }
+  });
+
+  document.getElementById('have-section').style.display = score > 0 ? 'block' : 'none';
+  document.getElementById('miss-section').style.display = score < 8 ? 'block' : 'none';
+
+  show('screen-result');
+
+  setTimeout(() => {
+    document.getElementById('res-bar').style.width = (score / 8 * 100) + '%';
+  }, 100);
+
+  if (score >= 7) launchConfetti();
+}
+
+function launchConfetti() {
+  const wrap = document.getElementById('confetti-wrap');
+  wrap.innerHTML = '';
+  const colors = ['#C8F135','#38BDF8','#A78BFA','#FF6B6B','#FBBF24','#34D399','#F472B6'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'conf';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.top = '-10px';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.width = (8 + Math.random() * 8) + 'px';
+    c.style.height = (8 + Math.random() * 8) + 'px';
+    c.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+    c.style.animationDelay = (Math.random() * 0.8) + 's';
+    wrap.appendChild(c);
+  }
+  setTimeout(() => { wrap.innerHTML = ''; }, 4000);
+}
+
+document.getElementById('btn-download').addEventListener('click', () => {
+  const card = document.getElementById('result-card');
+  html2canvas(card, { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false }).then(canvas => {
+    const a = document.createElement('a');
+    a.download = 'longevity-' + userName + '.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+});
+
+function restart() {
+  checked.clear();
+  document.querySelectorAll('.check-item').forEach(el => el.classList.remove('checked'));
+  document.getElementById('q-counter').textContent = '0 / 8';
+  document.getElementById('prog-fill').style.width = '0%';
+  nameInput.value = ''; btnStart.disabled = true;
+  show('screen-start');
+}
+</script>
+</body>
+</html>
